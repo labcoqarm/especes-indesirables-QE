@@ -9,7 +9,7 @@ library(ggplot2)
 
 corpus <- read.csv(here("data", "processed", "corpus.csv"), colClasses = c(code_dep = "character"))
 
-# Dictionnaire : \\w* = n'importe quelle fin de mot (allerg\\w* -> allergie, allergique...)
+# Dictionnaire : \\w* accepte toutes les fins de mot (allerg\\w* pour allergie, allergique)
 registres <- list(
   sante = c("santé", "sanitaires?", "maladies?", "dengue", "chikungunya", "zika", "virus", "piqûres?", "allerg\\w*", "respiratoires?", "urtica\\w*", "leptospirose", "infect\\w*", "épidém\\w*", "vecteurs?", "médec\\w*", "patients?"),
   nuisance = c("nuisances?", "gêne", "désagréments?", "qualité de vie", "sommeil", "insalubr\\w*", "hygiène", "détresse", "psycholog\\w*", "logements?", "infest\\w*", "inquiét\\w*"),

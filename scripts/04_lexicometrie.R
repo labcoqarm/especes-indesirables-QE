@@ -1,5 +1,5 @@
 # 04_lexicometrie.R
-# Analyse lexicale du corpus : évolution du nombre de questions, mots les plus spécifiques de chaque espèce (tf-idf) et cooccurrences de mots (bigrammes).
+# Analyse lexicale : questions par an, mots spécifiques (tf-idf) et bigrammes
 # Sorties : figures/fig1_evolution.png, figures/fig2_mots_specifiques.png, data/processed/bigrammes.csv
 
 library(here)
@@ -36,13 +36,14 @@ par_an <- count(corpus, annee, espece)
 
 ggplot(par_an, aes(annee, n)) +
   geom_col(fill = "grey40") +
-  facet_wrap(~ espece, scales = "free_y", labeller = libelles) +
+  facet_wrap(~ espece, scales = "free_y", labeller = libelles, axes = "all_x") +
+  scale_y_continuous(breaks = function(l) unique(floor(pretty(l)))) +
   labs(x = NULL, y = "Questions écrites", title = "Questions écrites par espèce (AN + Sénat)", caption = "2017 : à partir du 21 juin. 2026 : jusqu'à novembre.") +
   theme_minimal(base_family = "sans")
 ggsave(here("figures", "fig1_evolution.png"), width = 9, height = 5, dpi = 300)
 
 # Figure 2 : mots spécifiques de chaque espèce (tf-idf) -----------------------
-# On compte dans combien de questions chaque mot apparaît, par espèce. Le tf-idf fait ressortir les mots fréquents pour une espèce et rares ailleurs. Un mot doit apparaître dans au moins 2 questions pour éviter les cas isolés.
+# tf-idf sur le nombre de questions où le mot apparaît, mot présent dans au moins 2 questions
 
 mots <- corpus |>
   unnest_tokens(mot, texte) |>
@@ -61,6 +62,7 @@ ggplot(specifiques, aes(tf_idf, reorder_within(mot, tf_idf, espece))) +
   geom_col(fill = "grey40") +
   facet_wrap(~ espece, scales = "free", labeller = libelles) +
   scale_y_reordered() +
+  scale_x_continuous(labels = scales::label_number(decimal.mark = ",")) +
   labs(x = "tf-idf", y = NULL, title = "Mots les plus spécifiques de chaque espèce") +
   theme_minimal(base_family = "sans")
 ggsave(here("figures", "fig2_mots_specifiques.png"), width = 10, height = 6, dpi = 300)

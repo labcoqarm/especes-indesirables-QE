@@ -1,5 +1,5 @@
 # 02_corpus_Senat.R
-# Corpus des questions écrites du Sénat (depuis le 21/06/2017, comme l'AN) portant sur une des espèces étudiées, avec les mêmes règles que le script 01. Source : dump PostgreSQL de data.senat.fr, lu comme un fichier texte.
+# Corpus Sénat depuis le 21/06/2017, mêmes règles que le script 01, lu dans le dump PostgreSQL de data.senat.fr
 # Sortie : data/processed/corpus_Senat.csv
 
 library(here)
@@ -14,7 +14,7 @@ if (!file.exists(zip_senat)) {
 if (!file.exists(sql)) unzip(zip_senat, files = "questions.sql", exdir = here("data", "raw"))
 
 # Lecture de la table tam_questions -------------------------------------------
-# Dans le dump, ses lignes sont entre "COPY tam_questions (colonnes) FROM stdin;" et "\." : une question par ligne, colonnes séparées par des tabulations, "\N" pour une valeur vide. Le fichier fait 1 Go, on le lit par paquets.
+# Table tam_questions : une question par ligne, tabulations entre colonnes ; fichier de 1 Go lu par paquets
 
 motif_toutes <- regex(paste(especes, collapse = "|"), ignore_case = TRUE)
 con <- file(sql, open = "r", encoding = "UTF-8")

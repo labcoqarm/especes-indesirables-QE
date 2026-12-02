@@ -1,5 +1,5 @@
 # 01_corpus_AN.R
-# Corpus des questions écrites de l'AN (juin 2017 à 2026) portant sur une des espèces étudiées. On cherche dans la question seulement, pas dans la réponse du ministre. Sortie : data/processed/corpus_AN.csv
+# Corpus AN (juin 2017 à 2026) : questions sur les espèces étudiées, cherchées dans la question, pas dans la réponse
 
 library(here)
 library(stringr)
@@ -61,7 +61,7 @@ for (e in names(especes)) {
 corpus <- corpus[rowSums(corpus[names(especes)]) > 0, ]
 
 # Département de l'auteur -----------------------------------------------------
-# Les questions ne donnent que l'identifiant du mandat ; le département est dans le fichier des mandats (un JSON par député). On n'extrait que ceux utiles.
+# Le département de l'auteur est dans le fichier des mandats (un JSON par député)
 
 zip_amo <- here("data", "raw", "AN_acteurs_mandats.zip")
 dossier_amo <- here("data", "raw", "AN_acteurs_mandats")

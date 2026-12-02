@@ -12,7 +12,7 @@ especes <- c(
   chenille_processionnaire = paste0("chenilles?", sep, "processionnaires?")
 )
 
-# Une question porte sur une espèce si celle-ci est dans le titre ou citée au moins deux fois. Une mention isolée (rats de laboratoire...) ne suffit pas.
+# Espèce retenue si elle est dans le titre ou citée au moins deux fois (une mention isolée ne suffit pas)
 porte_sur <- function(titre, texte, motif) {
   m <- regex(motif, ignore_case = TRUE)
   str_detect(titre, m) | str_count(paste(titre, texte), m) >= 2

@@ -1,5 +1,5 @@
 # 03_fusion.R
-# Fusionne les corpus AN et Sénat, retire les faux positifs relus à la main, harmonise les départements (COG 2025) et ajoute la typologie de densité Insee.
+# Fusion AN et Sénat, retrait des faux positifs, départements du COG 2025 et densité Insee
 # Sortie : data/processed/corpus.csv
 
 library(here)
@@ -31,7 +31,7 @@ corpus <- corpus[!corpus$id %in% names(faux_positifs), ]
 stopifnot(all(rowSums(corpus[names(especes)]) == 1))
 corpus$espece <- names(especes)[apply(corpus[names(especes)], 1, which)]
 
-# Départements : le Sénat ne donne que le nom, on retrouve le code dans le COG, puis on reprend les noms officiels ("Réunion" à l'AN, "La Réunion" au Sénat)
+# Le Sénat ne donne que le nom du département : code repris du COG, avec les noms officiels
 cog <- read.csv(here("data", "raw", "insee_departements_2025.csv"), colClasses = "character")
 sans_code <- is.na(corpus$code_dep)
 corpus$code_dep[sans_code] <- cog$DEP[match(corpus$departement[sans_code], cog$LIBELLE)]

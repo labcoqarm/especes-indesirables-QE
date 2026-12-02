@@ -1,5 +1,5 @@
 # 00_verif_donnees.R
-# Télécharge les questions écrites de l'AN (15e à 17e législature) et compte celles qui citent le moustique tigre, pour juger si le corpus est exploitable. La 14e (2012-2017) est exclue : le serveur coupe son zip après quelques Mo, depuis R comme depuis un navigateur (essais du 24/11/2026).
+# Télécharge les questions écrites AN des 15e à 17e législatures (la 14e ne se télécharge pas, essais du 24/11/2026)
 
 library(stringr)
 library(here)
