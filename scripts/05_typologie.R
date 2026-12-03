@@ -6,6 +6,7 @@ library(here)
 library(stringr)
 library(dplyr)
 library(ggplot2)
+source(here("scripts", "style_figures.R"))
 
 corpus <- read.csv(here("data", "processed", "corpus.csv"), colClasses = c(code_dep = "character"))
 
@@ -40,23 +41,40 @@ corpus |> group_by(type) |> slice_sample(n = 2) |> select(type, espece, titre) |
 
 # Figure 3 : part de chaque registre dominant, par espèce ---------------------
 
-libelles_especes <- c(moustique_tigre = "Moustique tigre", frelon_asiatique = "Frelon asiatique", rats = "Rats", punaises_de_lit = "Punaises de lit", chenille_processionnaire = "Chenille processionnaire")
-
 parts <- corpus |>
   count(espece, type) |>
   group_by(espece) |>
   mutate(part = n / sum(n), effectif = sum(n)) |>
   ungroup() |>
-  mutate(espece = paste0(libelles_especes[espece], " (n = ", effectif, ")"))
+  mutate(libelle = paste0(noms_especes[espece], " (", effectif, ")"))
 
-couleurs <- c(sante = "#66c2a5", nuisance = "#fc8d62", biodiversite = "#8da0cb", economie = "#e78ac3", action_publique = "#a6d854", mixte = "grey70", aucun = "grey90")
-noms_registres <- c(sante = "Santé", nuisance = "Nuisance", biodiversite = "Biodiversité", economie = "Économie", action_publique = "Action publique", mixte = "Mixte (égalité)", aucun = "Aucun terme")
-parts$type <- factor(parts$type, levels = names(couleurs))
+# Espèces rangées par effectif, la plus citée en haut
+ordre <- parts |> distinct(libelle, effectif) |> arrange(effectif) |> pull(libelle)
+parts$libelle <- factor(parts$libelle, levels = ordre)
+parts$type <- factor(parts$type, levels = names(couleurs_registres))
 
-ggplot(parts, aes(part, espece, fill = type)) +
-  geom_col(position = position_stack(reverse = TRUE)) +
-  scale_x_continuous(labels = scales::percent) +
-  scale_fill_manual(values = couleurs, labels = noms_registres) +
-  labs(x = "Part des questions", y = NULL, fill = "Registre dominant", title = "Registre dominant des questions écrites, par espèce") +
-  theme_minimal(base_family = "sans")
-ggsave(here("figures", "fig3_types_discours.png"), width = 9, height = 4, dpi = 300)
+part_sante_moustique <- with(parts, round(100 * part[espece == "moustique_tigre" & type == "sante"]))
+
+# Étiquettes directement dans les barres (à la manière de Datawrapper), seulement quand le segment est assez large
+ggplot(parts, aes(part, libelle, fill = type)) +
+  geom_col(position = position_stack(reverse = TRUE), width = 0.7, colour = "white", linewidth = 0.4) +
+  geom_text(
+    aes(group = type, label = ifelse(part >= 0.08, scales::percent(part, accuracy = 1, suffix = " %"), ""), colour = type %in% c("economie", "mixte", "aucun")),
+    position = position_stack(vjust = 0.5, reverse = TRUE),
+    size = 3.2,
+    show.legend = FALSE
+  ) +
+  scale_colour_manual(values = c(`TRUE` = "grey15", `FALSE` = "white"), guide = "none") +
+  scale_x_continuous(labels = scales::label_percent(suffix = " %"), expand = expansion(mult = c(0, 0.01))) +
+  scale_fill_manual(values = couleurs_registres, labels = noms_registres, name = NULL) +
+  guides(fill = guide_legend(nrow = 1)) +
+  labs(
+    x = NULL,
+    y = NULL,
+    title = paste0("Le moustique tigre est un sujet de santé (", part_sante_moustique, " % des questions), le frelon un sujet économique"),
+    subtitle = "Registre dominant de chaque question écrite, d'après un dictionnaire de termes ; effectif entre parenthèses",
+    caption = "Mixte : deux registres à égalité. Aucun terme : aucun mot du dictionnaire dans la question."
+  ) +
+  theme_qe() +
+  theme(legend.position = "top", legend.justification = "left", legend.location = "plot", panel.grid.major.y = element_blank())
+ggsave(here("figures", "fig3_types_discours.png"), width = 10, height = 4.6, dpi = 300)

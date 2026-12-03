@@ -7,6 +7,7 @@ library(dplyr)
 library(tidyr)
 library(ggplot2)
 library(tidytext)
+source(here("scripts", "style_figures.R"))
 
 corpus <- read.csv(here("data", "processed", "corpus.csv"))
 corpus$texte <- gsub("['’]", " ", corpus$texte) # "l'attention" -> "l attention"
@@ -24,23 +25,33 @@ mots_vides <- c(
   "processionnaire", "processionnaires", "rat", "rats"
 )
 
-libelles <- as_labeller(c(
-  moustique_tigre = "Moustique tigre", frelon_asiatique = "Frelon asiatique",
-  rats = "Rats", punaises_de_lit = "Punaises de lit",
-  chenille_processionnaire = "Chenille processionnaire"
-))
+# Espèces rangées de la plus citée à la moins citée, effectif dans le titre du panneau
+effectifs <- sort(table(corpus$espece), decreasing = TRUE)
+ordre_especes <- names(effectifs)
+libelles <- as_labeller(setNames(paste0(noms_especes[ordre_especes], " (", effectifs, ")"), ordre_especes))
 
 # Figure 1 : nombre de questions par an et par espèce -------------------------
 
 par_an <- count(corpus, annee, espece)
+par_an$espece <- factor(par_an$espece, levels = ordre_especes)
+part_frelon <- round(100 * effectifs[["frelon_asiatique"]] / nrow(corpus))
 
-ggplot(par_an, aes(annee, n)) +
-  geom_col(fill = "grey40") +
+ggplot(par_an, aes(annee, n, fill = espece)) +
+  geom_col(width = 0.75) +
   facet_wrap(~ espece, scales = "free_y", labeller = libelles, axes = "all_x") +
-  scale_y_continuous(breaks = function(l) unique(floor(pretty(l)))) +
-  labs(x = NULL, y = "Questions écrites", title = "Questions écrites par espèce (AN + Sénat)", caption = "2017 : à partir du 21 juin. 2026 : jusqu'à novembre.") +
-  theme_minimal(base_family = "sans")
-ggsave(here("figures", "fig1_evolution.png"), width = 9, height = 5, dpi = 300)
+  scale_fill_manual(values = couleurs_especes, guide = "none") +
+  scale_x_continuous(breaks = c(2018, 2020, 2022, 2024, 2026)) +
+  scale_y_continuous(breaks = function(l) unique(floor(pretty(l))), expand = expansion(mult = c(0, 0.05))) +
+  labs(
+    x = NULL,
+    y = NULL,
+    title = paste0("Le frelon asiatique concentre ", part_frelon, " % des questions écrites"),
+    subtitle = "Questions écrites par an, Assemblée nationale et Sénat ; l'échelle verticale change d'une espèce à l'autre",
+    caption = "2017 : à partir du 21 juin. 2026 : jusqu'à novembre. Sources : data.assemblee-nationale.fr, data.senat.fr."
+  ) +
+  theme_qe() +
+  theme(panel.grid.major.x = element_blank())
+ggsave(here("figures", "fig1_evolution.png"), width = 9, height = 5.2, dpi = 300)
 
 # Figure 2 : mots spécifiques de chaque espèce (tf-idf) -----------------------
 # tf-idf sur le nombre de questions où le mot apparaît, mot présent dans au moins 2 questions
@@ -58,14 +69,25 @@ specifiques <- mots |>
   slice_max(tf_idf, n = 10, with_ties = FALSE) |>
   ungroup()
 
-ggplot(specifiques, aes(tf_idf, reorder_within(mot, tf_idf, espece))) +
-  geom_col(fill = "grey40") +
+specifiques$espece <- factor(specifiques$espece, levels = ordre_especes)
+
+# Barres fines et sans grille verticale : on lit l'ordre des mots plus que la valeur exacte du tf-idf
+ggplot(specifiques, aes(tf_idf, reorder_within(mot, tf_idf, espece), fill = espece)) +
+  geom_col(width = 0.6) +
   facet_wrap(~ espece, scales = "free", labeller = libelles) +
   scale_y_reordered() +
-  scale_x_continuous(labels = scales::label_number(decimal.mark = ",")) +
-  labs(x = "tf-idf", y = NULL, title = "Mots les plus spécifiques de chaque espèce") +
-  theme_minimal(base_family = "sans")
-ggsave(here("figures", "fig2_mots_specifiques.png"), width = 10, height = 6, dpi = 300)
+  scale_fill_manual(values = couleurs_especes, guide = "none") +
+  scale_x_continuous(labels = scales::label_number(decimal.mark = ","), expand = expansion(mult = c(0, 0.05))) +
+  labs(
+    x = "tf-idf (spécificité du mot pour l'espèce)",
+    y = NULL,
+    title = "Apiculture pour le frelon, virus pour le moustique, logement pour les punaises",
+    subtitle = "Les dix mots les plus spécifiques de chaque espèce, comptés une fois par question et présents dans au moins deux questions",
+    caption = "Mots vides, formules des questions écrites et noms des espèces retirés."
+  ) +
+  theme_qe() +
+  theme(panel.grid.major.y = element_blank())
+ggsave(here("figures", "fig2_mots_specifiques.png"), width = 10, height = 6.5, dpi = 300)
 
 # Cooccurrences : paires de mots consécutifs (bigrammes) -----------------------
 
