@@ -1,4 +1,4 @@
-# Données brutes : trop lourdes pour GitHub (zips AN + dump Sénat = ~500 Mo)
+# Données brutes : trop lourdes pour GitHub (environ 1,5 Go une fois décompressées)
 # Elles se retéléchargent avec scripts/00_verif_donnees.R
 data/raw/*
 !data/raw/.gitkeep
@@ -8,3 +8,4 @@ data/raw/*
 .Rhistory
 .RData
 .Ruserdata
+*.pdf

@@ -25,7 +25,7 @@ for (r in names(registres)) {
   corpus[[r]] <- str_count(texte, motif)
 }
 
-# Registre dominant : celui qui a le plus d'occurrences. Égalité -> "mixte".
+# Registre dominant : celui qui a le plus d'occurrences. En cas d'égalité : "mixte".
 scores <- as.matrix(corpus[names(registres)])
 maxi <- apply(scores, 1, max)
 n_max <- rowSums(scores == maxi)

@@ -33,7 +33,7 @@ compter_legislature <- function(leg) {
     str_detect(txt, motif)
   }, logical(1), USE.NAMES = FALSE)
 
-  write.csv(data.frame(fichier = fichiers[trouve]), here("data", "processed", paste0("AN_leg", leg, "_fichiers_moustique.csv")), row.names = FALSE)
+  write.csv(data.frame(fichier = basename(fichiers[trouve])), here("data", "processed", paste0("AN_leg", leg, "_fichiers_moustique.csv")), row.names = FALSE)
 
   data.frame(legislature = leg, n_questions = length(fichiers), n_moustique = sum(trouve))
 }

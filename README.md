@@ -64,7 +64,7 @@ for (s in c("00_verif_donnees", "01_corpus_AN", "02_corpus_Senat", "03_fusion", 
 
 Durée totale : environ 15 minutes, surtout du téléchargement et la lecture des 84 000 fichiers de l'Assemblée.
 
-- `scripts/00_verif_donnees.R` : téléchargement des questions AN
+- `scripts/00_verif_donnees.R` : téléchargement des questions AN et premier repérage du moustique tigre
 - `scripts/regles_corpus.R` : motifs des espèces, règle de sélection, nettoyage HTML
 - `scripts/01_corpus_AN.R` : corpus Assemblée nationale et départements des auteurs
 - `scripts/02_corpus_Senat.R` : corpus Sénat (lecture directe du dump)

@@ -10,20 +10,12 @@ library(tidytext)
 source(here("scripts", "style_figures.R"))
 
 corpus <- read.csv(here("data", "processed", "corpus.csv"))
-corpus$texte <- gsub("['’]", " ", corpus$texte) # "l'attention" -> "l attention"
+corpus$texte <- gsub("['’]", " ", corpus$texte) # "l'attention" devient "l attention"
 
 # Mots vides : liste standard du français, formules propres aux questions écrites, et noms des espèces (sinon ils sortent en tête partout)
-mots_vides <- c(
-  get_stopwords("fr")$word,
-  "attire", "appelle", "attention", "interroge", "alerte", "ministre", "ministère",
-  "gouvernement", "souhaite", "savoir", "connaître", "entend", "intentions",
-  "madame", "monsieur", "mme", "état", "secrétaire", "ainsi", "afin", "cette",
-  "plus", "être", "dont", "très", "aussi", "comme", "notamment", "également",
-  "contre", "demande", "déjà", "aujourd", "hui",
-  "moustique", "moustiques", "tigre", "tigres", "frelon", "frelons", "asiatique",
-  "asiatiques", "punaise", "punaises", "lit", "lits", "chenille", "chenilles",
-  "processionnaire", "processionnaires", "rat", "rats"
-)
+formules <- c("attire", "appelle", "attention", "interroge", "alerte", "ministre", "ministère", "gouvernement", "souhaite", "savoir", "connaître", "entend", "intentions", "madame", "monsieur", "mme", "état", "secrétaire", "ainsi", "afin", "cette", "plus", "être", "dont", "très", "aussi", "comme", "notamment", "également", "contre", "demande", "déjà", "aujourd", "hui")
+mots_especes <- c("moustique", "moustiques", "tigre", "tigres", "frelon", "frelons", "asiatique", "asiatiques", "punaise", "punaises", "lit", "lits", "chenille", "chenilles", "processionnaire", "processionnaires", "rat", "rats")
+mots_vides <- c(get_stopwords("fr")$word, formules, mots_especes)
 
 # Espèces rangées de la plus citée à la moins citée, effectif dans le titre du panneau
 effectifs <- sort(table(corpus$espece), decreasing = TRUE)

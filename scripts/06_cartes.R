@@ -11,7 +11,7 @@ source(here("scripts", "style_figures.R"))
 
 corpus <- read.csv(here("data", "processed", "corpus_types.csv"), colClasses = c(code_dep = "character"))
 
-# Contours des départements métropolitains (simplifiés, d'après IGN / OSM)
+# Contours des départements métropolitains (france-geojson, simplifiés d'après IGN Admin Express)
 geo <- here("data", "raw", "departements.geojson")
 if (!file.exists(geo)) {
   curl::curl_download("https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/departements-version-simplifiee.geojson", geo)
