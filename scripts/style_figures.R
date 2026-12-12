@@ -2,6 +2,9 @@
 # Thème et couleurs communs aux figures, d'après les thèmes ggplot de Cédric Scherer et les conseils de Datawrapper :
 # titre qui donne le résultat, aligné à gauche sur toute la figure, grille légère, pas de gris par défaut de ggplot
 
+# Arial déclarée pour les PNG sous Windows, qui ne connaissent sinon que « sans », « serif » et « mono »
+if (.Platform$OS.type == "windows") windowsFonts(Arial = windowsFont("Arial"))
+
 library(ggplot2)
 
 theme_qe <- function(base_size = 11) {
