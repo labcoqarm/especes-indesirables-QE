@@ -5,7 +5,7 @@
 library(ggplot2)
 
 theme_qe <- function(base_size = 11) {
-  theme_minimal(base_size = base_size, base_family = "sans") +
+  theme_minimal(base_size = base_size, base_family = "Arial") +
     theme(
       plot.title.position = "plot",
       plot.caption.position = "plot",

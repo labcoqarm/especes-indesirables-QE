@@ -70,7 +70,7 @@ emprise <- st_bbox(carte)
 carte$classe_taux <- cut(carte$taux, breaks = c(-Inf, 0, 5, 10, 15, Inf), labels = c("aucune", "moins de 5", "5 à 10", "10 à 15", "15 ou plus"))
 couleurs_taux <- c("aucune" = "#f0efeb", "moins de 5" = "#fee3b4", "5 à 10" = "#f8b05c", "10 à 15" = "#d9731c", "15 ou plus" = "#93430f")
 
-theme_carte <- theme_void(base_family = "sans") +
+theme_carte <- theme_void(base_family = "Arial") +
   theme(
     plot.title = element_text(face = "bold", size = 11, margin = margin(b = 4)),
     legend.position = "bottom",

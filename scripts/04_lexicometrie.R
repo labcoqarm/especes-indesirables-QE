@@ -73,7 +73,7 @@ ggplot(specifiques, aes(tf_idf, reorder_within(mot, tf_idf, espece), fill = espe
   labs(
     x = "tf-idf (spécificité du mot pour l'espèce)",
     y = NULL,
-    title = "Apiculture pour le frelon, virus pour le moustique, logement pour les punaises",
+    title = "Le frelon est lié à l'apiculture, le moustique tigre aux virus",
     subtitle = "Les dix mots les plus spécifiques de chaque espèce, comptés une fois par question et présents dans au moins deux questions",
     caption = "Mots vides, formules des questions écrites et noms des espèces retirés."
   ) +
