@@ -1,12 +1,12 @@
 # Espèces « indésirables » dans les questions écrites parlementaires (2017-2026)
 
-Comment les députés et les sénateurs parlent-ils du moustique tigre, du frelon asiatique, des punaises de lit, de la chenille processionnaire et des rats quand ils interpellent le gouvernement ? Et ces discours changent-ils selon le territoire de l'élu ?
+Ce projet regarde comment les députés et les sénateurs parlent du moustique tigre, du frelon asiatique, des punaises de lit, de la chenille processionnaire et des rats quand ils interrogent le gouvernement, et si leurs discours changent selon le territoire de l'élu.
 
 Mini-projet réalisé en novembre 2026 pour m'exercer à l'analyse de données textuelles en R. Tout le traitement est reproductible à partir des données ouvertes de l'Assemblée nationale, du Sénat et de l'Insee.
 
 ## Résultats en bref
 
-Le corpus compte **388 questions écrites** (283 à l'Assemblée, 105 au Sénat), publiées entre le 29 juin 2017 et le 3 novembre 2026.
+Le corpus compte 388 questions écrites (283 à l'Assemblée, 105 au Sénat), publiées entre le 29 juin 2017 et le 3 novembre 2026.
 
 - Le frelon asiatique domine largement (283 questions). Le rat urbain est presque absent (6 questions).
 - Chaque espèce a son propre registre. Le moustique tigre est traité comme un problème de santé (86 % des questions : dengue, chikungunya, vecteur). Les punaises de lit relèvent surtout de la nuisance et du logement. Le frelon est d'abord un problème économique pour la filière apicole.
