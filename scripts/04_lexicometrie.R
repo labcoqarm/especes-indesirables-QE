@@ -75,7 +75,7 @@ ggplot(specifiques, aes(tf_idf, reorder_within(mot, tf_idf, espece), fill = espe
     y = NULL,
     title = "Le frelon est lié à l'apiculture, le moustique tigre aux virus",
     subtitle = "Les dix mots les plus spécifiques de chaque espèce, comptés une fois par question et présents dans au moins deux questions",
-    caption = "Mots vides, formules des questions écrites et noms des espèces retirés."
+    caption = "Mots vides, formules des questions écrites et noms des espèces retirés. Sources : data.assemblee-nationale.fr, data.senat.fr."
   ) +
   theme_qe() +
   theme(panel.grid.major.y = element_blank())

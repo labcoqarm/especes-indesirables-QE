@@ -73,7 +73,7 @@ ggplot(parts, aes(part, libelle, fill = type)) +
     y = NULL,
     title = paste0("Le moustique tigre est un sujet de santé (", part_sante_moustique, " % des questions), le frelon un sujet économique"),
     subtitle = "Registre dominant de chaque question écrite, d'après un dictionnaire de termes ; effectif entre parenthèses",
-    caption = "Mixte : deux registres à égalité. Aucun terme : aucun mot du dictionnaire dans la question."
+    caption = "Mixte : deux registres à égalité. Aucun terme : aucun mot du dictionnaire dans la question. Sources : data.assemblee-nationale.fr, data.senat.fr."
   ) +
   theme_qe() +
   theme(legend.position = "top", legend.justification = "left", legend.location = "plot", panel.grid.major.y = element_blank())
